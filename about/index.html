@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="About Orbits: satellites, orbits and ground corridors, computed in your browser."
+    />
+    <title>About · Orbits</title>
+    <!-- Relative URLs: this page works under any base path (/ or /space/) -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      :root {
+        --bg: #fbfaf8;
+        --fg: #1c1b1a;
+        --muted: #6b6862;
+        --rule: #e7e4df;
+        --accent: #c2410c;
+        --earth: #3b82f6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141413;
+          --fg: #ecebe8;
+          --muted: #9c9891;
+          --rule: #2b2a28;
+          --accent: #fb923c;
+          --earth: #60a5fa;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 38rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+      @media (min-width: 40rem) {
+        main {
+          padding-top: 5rem;
+        }
+      }
+      .back {
+        display: inline-block;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        padding: 0.25rem 0;
+      }
+      .back:hover,
+      .back:focus-visible {
+        color: var(--fg);
+      }
+      .mark {
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 3rem 0 1.25rem;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        margin: 0 0 2rem;
+      }
+      p {
+        margin: 0 0 1.375rem;
+      }
+      .signoff {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../" data-testid="about-back-link"
+        >← Back to the app</a
+      >
+
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="10" fill="var(--earth)" />
+        <ellipse cx="24" cy="24" rx="21" ry="9" fill="none" stroke="var(--accent)" stroke-width="2.2" transform="rotate(-25 24 24)" />
+        <circle cx="42" cy="15.5" r="3.2" fill="var(--accent)" />
+      </svg>
+
+      <h1>About Orbits</h1>
+
+      <p>
+        In November 2021 a newsletter linked to a visualization of everything orbiting Earth: satellites, rocket bodies and debris, a swarm of dots around the planet. Space sure is crowded. I was hooked.
+      </p>
+
+      <p>
+        I spent the next few months learning in public on my blog: what a two-line element set is, how orbits differ, what a conjunction is and why keeping Earth's orbit clean matters. I even spent close to six months working at a space company. I loved the technology, but most of the business revolved around defense work, and that culture wasn't for me.
+      </p>
+
+      <p>
+        Along the way I built a little "TLE tool": paste a satellite's elements, get back what they mean, a plot of the orbit and its ground corridor. Building it meant a gRPC API, a REST proxy, an npm client, a Docker image with Orekit, and a server on AWS, all figured out by hand, one Google search at a time. It took weeks to get it running. Then life moved on, the server went away, and the tool went with it.
+      </p>
+
+      <p>
+        In December 2026 I rebuilt it with Claude Code, and it took an afternoon. Everything now runs in your browser: the orbit math, the map, the corridor. The satellite data comes from CelesTrak, which has been doing this since before most of us were online. Thank you, Dr. Kelso.
+      </p>
+
+      <p>
+        Same idea as before: pick a satellite, see where it is and where it's going, and learn a little about how crowded it's getting up there.
+      </p>
+
+      <p class="signoff">— Thiago · one of a few things I've been building.</p>
+    </main>
+  </body>
+</html>
