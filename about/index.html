@@ -88,6 +88,18 @@
       p {
         margin: 0 0 1.375rem;
       }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        margin-top: 2rem;
+      }
+      .links a {
+        text-decoration: none;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
       .signoff {
         margin-top: 2.5rem;
         padding-top: 1.5rem;
@@ -137,6 +149,11 @@
 
       <p>
         Same idea as before: pick a satellite, see where it is and where it's going, and learn a little about how crowded it's getting up there.
+      </p>
+
+      <p class="links">
+        <a href="../" data-testid="about-app-link">Open Orbits →</a>
+        <a href="https://github.com/thiagorobert/space">Source</a>
       </p>
 
       <p class="signoff">— Thiago · one of a few things I've been building.</p>

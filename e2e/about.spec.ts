@@ -10,3 +10,14 @@ test('About page is served under /space/about/ with the approved copy', async ({
   await page.getByTestId('about-back-link').click();
   await expect(page).toHaveURL(/\/space\/(#catnr=\d+)?$/);
 });
+
+test('About page ends with a links row: open the app, and the source on GitHub', async ({ page }) => {
+  await page.goto('./about/');
+  await expect(page.locator('.links a')).toHaveText(['Open Orbits →', 'Source']);
+  await expect(page.getByRole('link', { name: 'Source', exact: true })).toHaveAttribute(
+    'href',
+    'https://github.com/thiagorobert/space',
+  );
+  await page.getByTestId('about-app-link').click();
+  await expect(page).toHaveURL(/\/space\/(#catnr=\d+)?$/);
+});
